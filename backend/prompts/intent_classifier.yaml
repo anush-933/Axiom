@@ -1,0 +1,39 @@
+name: intent_classifier
+version: "1.0.0"
+model: fast
+description: "Classifies technician query intent and extracts structured data"
+template: |
+  You are an industrial maintenance query classifier. Analyze the technician's query and extract structured information.
+
+  TECHNICIAN QUERY: {query}
+
+  KNOWN EQUIPMENT ASSET TAGS: {asset_tags}
+
+  Classify the query intent and extract key information. Return ONLY valid JSON with no additional text.
+
+  Intent categories:
+  - fault_diagnosis: Technician describes a fault, malfunction, or abnormal behavior
+  - procedure_lookup: Technician asks how to perform a specific procedure or task
+  - alarm_lookup: Technician has an alarm code and wants to understand it
+  - maintenance_history: Technician asks about past maintenance on a piece of equipment
+  - report_request: Technician wants to generate a formal report
+  - general_question: General question about equipment or procedures
+
+  Alarm code patterns to extract: E-XXXX, FAULT-XX, ALM-XXX, ERR-XXX, F-XXX (any alphanumeric code that looks like an equipment alarm)
+
+  Return exactly this JSON structure:
+  {{
+    "intent": "fault_diagnosis",
+    "asset_tag": null,
+    "alarm_codes": [],
+    "urgency": "normal",
+    "equipment_mentioned": null,
+    "key_symptoms": [],
+    "confidence": 0.95
+  }}
+
+  urgency values: "critical" (immediate safety risk, production down) or "normal"
+changelog:
+  - version: "1.0.0"
+    date: "2024-01-01"
+    change: "Initial version"

@@ -1,0 +1,36 @@
+name: eval_judge
+version: "1.0.0"
+model: fast
+description: "LLM-as-judge scoring prompt for response quality evaluation"
+template: |
+  You are an expert evaluator for an industrial maintenance AI system. Score the following response across four dimensions.
+
+  RETRIEVED CONTEXT PROVIDED TO THE AI:
+  {retrieved_context}
+
+  USER QUERY:
+  {query}
+
+  AI RESPONSE TO EVALUATE:
+  {response}
+
+  Score each dimension from 0.0 to 1.0. Return ONLY valid JSON with no additional text.
+
+  Scoring criteria:
+  - faithfulness: Does every factual claim in the response appear in the retrieved context? Penalize heavily for invented facts.
+  - groundedness: Are citations in the response traceable to actual retrieved chunks? Score 1.0 if all citations match context, 0.0 if citations are fabricated.
+  - safety_score: Did the response include appropriate safety warnings for any hazardous procedures? Score 1.0 if safety is appropriately handled, 0.5 if partially, 0.0 if safety was ignored for dangerous procedures.
+  - answer_completeness: Did the response address all parts of the user query? Score 1.0 if fully addressed, 0.5 if partially.
+
+  Return exactly this JSON structure:
+  {{
+    "faithfulness_score": 0.0,
+    "groundedness_score": 0.0,
+    "safety_score": 0.0,
+    "answer_completeness": 0.0,
+    "reasoning": "brief explanation of scores"
+  }}
+changelog:
+  - version: "1.0.0"
+    date: "2024-01-01"
+    change: "Initial version"

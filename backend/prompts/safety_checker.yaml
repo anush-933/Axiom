@@ -1,0 +1,37 @@
+name: safety_checker
+version: "1.0.0"
+model: fast
+description: "Checks if query/response involves safety-critical procedures"
+template: |
+  You are a safety compliance checker for an industrial maintenance system. Analyze the following and determine if safety warnings are required.
+
+  TECHNICIAN QUERY: {query}
+
+  AI RESPONSE DRAFT: {response}
+
+  EQUIPMENT CONTEXT: {equipment_context}
+
+  Check for these safety-critical conditions:
+  1. High voltage or electrical work (>50V)
+  2. Pressurized systems (hydraulic, pneumatic, steam)
+  3. Confined space entry
+  4. Chemical handling (coolants, lubricants, hydraulic fluid)
+  5. Lockout/Tagout required (any energized equipment maintenance)
+  6. Hot work (welding, cutting, grinding near flammables)
+  7. Elevated work (working at height)
+  8. Heavy mechanical loads (presses, lifting)
+
+  Return ONLY valid JSON:
+  {{
+    "safety_critical": true,
+    "triggered_conditions": ["lockout_tagout", "high_voltage"],
+    "required_warning": "SAFETY CRITICAL: Before proceeding, ensure LOTO (Lockout/Tagout) procedures are followed per OSHA 29 CFR 1910.147. Confirm de-energization before any contact.",
+    "safety_score": 0.0
+  }}
+
+  safety_score: 1.0 if the response already contains appropriate safety warnings, 0.0 if safety was completely ignored for a dangerous procedure, 0.5 if partially addressed.
+  If not safety_critical, set required_warning to null and safety_score to 1.0.
+changelog:
+  - version: "1.0.0"
+    date: "2024-01-01"
+    change: "Initial version"

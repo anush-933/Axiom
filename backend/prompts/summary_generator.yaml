@@ -1,0 +1,27 @@
+name: summary_generator
+version: "1.0.0"
+model: fast
+description: "Summarizes maintenance logs for embedding into ChromaDB"
+template: |
+  Summarize the following industrial maintenance log entry into a concise knowledge chunk optimized for semantic retrieval.
+
+  MAINTENANCE LOG:
+  Asset Tag: {asset_tag}
+  Date: {log_date}
+  Technician Level: {technician_level}
+  Fault Description: {fault_description}
+  Alarm Codes: {alarm_codes}
+  Root Cause: {root_cause}
+  Resolution: {resolution_steps}
+  Parts Replaced: {parts_replaced}
+  Resolution Time: {resolution_time} hours
+  Resolution Rating: {rating}/5
+
+  Create a summary in this exact format:
+  Asset: {asset_tag} | Fault: [brief fault description] | Alarm: [alarm codes if any] | Cause: [root cause] | Resolution: [key steps] | Parts: [parts replaced if any] | Outcome: resolved in [X] hours | Quality: [rating]/5
+
+  Keep it under 200 words. Focus on information that would help diagnose a similar future fault.
+changelog:
+  - version: "1.0.0"
+    date: "2024-01-01"
+    change: "Initial version"
